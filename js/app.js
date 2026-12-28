@@ -1,1 +1,129 @@
-(e=>{var t=((O,P)=>{if(P.getElementsByClassName){var T,e,q=P.documentElement,$=O.Date,n=O.HTMLPictureElement,D="addEventListener",I="getAttribute",H=O[D],J=O.setTimeout,i=O.requestAnimationFrame||J,j=O.requestIdleCallback,G=/^picture$/i,r=["load","error","lazyincluded","_lazyloaded"],a={},K=Array.prototype.forEach,Q=function(e,t){return a[t]||(a[t]=new RegExp("(\\s|^)"+t+"(\\s|$)")),a[t].test(e[I]("class")||"")&&a[t]},U=function(e,t){Q(e,t)||e.setAttribute("class",(e[I]("class")||"").trim()+" "+t)},V=function(e,t){(t=Q(e,t))&&e.setAttribute("class",(e[I]("class")||"").replace(t," "))},X=function(t,a,e){var n=e?D:"removeEventListener";e&&X(t,a),r.forEach(function(e){t[n](e,a)})},Y=function(e,t,a,n,r){var i=P.createEvent("CustomEvent");return i.initCustomEvent(t,!n,!r,a||{}),e.dispatchEvent(i),i},Z=function(e,t){var a;!n&&(a=O.picturefill||T.pf)?a({reevaluate:!0,elements:[e]}):t&&t.src&&(e.src=t.src)},ee=function(e,t){return(getComputedStyle(e,null)||{})[t]},o=function(e,t,a){for(a=a||e.offsetWidth;a<T.minSize&&t&&!e._lazysizesWidth;)a=t.offsetWidth,t=t.parentNode;return a},te=(()=>{function t(){var e;for(n=!(a=!0);r.length;)(e=r.shift())[0].apply(e[1],e[2]);a=!1}var a,n,r=[];return function(e){a?e.apply(this,arguments):(r.push([e,this,arguments]),n||(n=!0,(P.hidden?J:i)(t)))}})(),ae=function(a,e){return e?function(){te(a)}:function(){var e=this,t=arguments;te(function(){a.apply(e,t)})}},ne=function(e){function t(){var e=$.now()-n;e<99?J(t,99-e):(j||r)(r)}var a,n,r=function(){a=null,e()};return function(){n=$.now(),a=a||J(t,99)}},t=(()=>{function d(e){S--,e&&e.target&&X(e.target,d),e&&!(S<0)&&e.target||(S=0)}function c(e){U(e.target,T.loadedClass),V(e.target,T.loadingClass),X(e.target,k)}function u(e){var t,a=e[I](T.srcsetAttr);(t=T.customMedia[e[I]("data-media")||e[I]("media")])&&e.setAttribute("media",t),a&&e.setAttribute("srcset",a),t&&((a=e.parentNode).insertBefore(e.cloneNode(),e),a.removeChild(e))}function t(){var e;m||($.now()-a<999?J(t,999):(e=ne(function(){T.loadMode=3,l()}),m=!0,T.loadMode=3,l(),H("scroll",function(){3==T.loadMode&&(T.loadMode=2),e()},!0)))}var f,g,m,z,y,a,v,p,h,b,C,A,E,N,w,e,n,r,i,o,s=/^img$/i,M=/^iframe$/i,_="onscroll"in O&&!/glebot/.test(navigator.userAgent),L=0,S=0,B=-1,l=(e=function(){var e,t,a,n,r,i,o,s,l;if((y=T.loadMode)&&S<8&&(e=f.length)){t=0,B++,null==N&&("expand"in T||(T.expand=500<q.clientHeight?500:400),E=T.expand,N=E*T.expFactor),L<N&&S<1&&2<B&&2<y&&!P.hidden?(L=N,B=0):L=1<y&&1<B&&S<6?E:0;for(;t<e;t++)if(f[t]&&!f[t]._lazyRace)if(_)if(l!==(i=(s=f[t][I]("data-expand"))&&(i=+s)?i:L)&&(v=innerWidth+i*w,p=innerHeight+i,o=-1*i,l=i),a=f[t].getBoundingClientRect(),(A=a.bottom)>=o&&(h=a.top)<=p&&(C=a.right)>=o*w&&(b=a.left)<=v&&(A||C||b||h)&&(m&&S<3&&!s&&(y<3||B<4)||((e,t)=>{var a,n=e,r="hidden"==ee(P.body,"visibility")||"hidden"!=ee(e,"visibility");for(h-=t,A+=t,b-=t,C+=t;r&&(n=n.offsetParent)&&n!=P.body&&n!=q;)(r=0<(ee(n,"opacity")||1))&&"visible"!=ee(n,"overflow")&&(a=n.getBoundingClientRect(),r=C>a.left&&b<a.right&&A>a.top-1&&h<a.bottom+1);return r})(f[t],i))){if(R(f[t]),r=!0,9<S)break}else!r&&m&&!n&&S<4&&B<4&&2<y&&(g[0]||T.preloadAfterLoad)&&(g[0]||!s&&(A||C||b||h||"auto"!=f[t][I](T.sizesAttr)))&&(n=g[0]||f[t]);else R(f[t]);n&&!r&&R(n)}},r=0,i=999,o=j?function(){j(F,{timeout:i}),999!==i&&(i=999)}:ae(function(){J(F)},!0),function(e){var t;(e=!0===e)&&(i=66),n||(n=!0,(t=125-($.now()-r))<0&&(t=0),e||t<9&&j?o():J(o,t))}),x=ae(c),k=function(e){x({target:e.target})},W=ae(function(e,t,a,n,r){var i,o,s,l;!(s=Y(e,"lazybeforeunveil",t)).defaultPrevented&&(n&&(a?U(e,T.autosizesClass):e.setAttribute("sizes",n)),a=e[I](T.srcsetAttr),n=e[I](T.srcAttr),r&&(o=(i=e.parentNode)&&G.test(i.nodeName||"")),l=t.firesLoad||"src"in e&&(a||n||o),s={target:e},l&&(X(e,d,!0),clearTimeout(z),z=J(d,2500),U(e,T.loadingClass),X(e,k,!0)),o&&K.call(i.getElementsByTagName("source"),u),a?e.setAttribute("srcset",a):n&&!o&&(M.test(e.nodeName)?((t,a)=>{try{t.contentWindow.location.replace(a)}catch(e){t.src=a}})(e,n):e.src=n),a||o)&&Z(e,{src:n}),te(function(){e._lazyRace&&delete e._lazyRace,V(e,T.lazyClass),l&&!e.complete||(l?d(s):S--,c(s))})}),R=function(e){var t,a=s.test(e.nodeName),n=a&&(e[I](T.sizesAttr)||e[I]("sizes")),r="auto"==n;(!r&&m||!a||!e.src&&!e.srcset||e.complete||Q(e,T.errorClass))&&(t=Y(e,"lazyunveilread").detail,r&&re.updateElem(e,!0,e.offsetWidth),e._lazyRace=!0,S++,W(e,t,r,n,a))};function F(){n=!1,r=$.now(),e()}return{_:function(){a=$.now(),f=P.getElementsByClassName(T.lazyClass),g=P.getElementsByClassName(T.lazyClass+" "+T.preloadClass),w=T.hFac,H("scroll",l,!0),H("resize",l,!0),O.MutationObserver?new MutationObserver(l).observe(q,{childList:!0,subtree:!0,attributes:!0}):(q[D]("DOMNodeInserted",l,!0),q[D]("DOMAttrModified",l,!0),setInterval(l,999)),H("hashchange",l,!0),["focus","mouseover","click","load","transitionend","animationend","webkitAnimationEnd"].forEach(function(e){P[D](e,l,!0)}),/d$|^c/.test(P.readyState)?t():(H("load",t),P[D]("DOMContentLoaded",l),J(t,2e4)),l(0<f.length)},checkElems:l,unveil:R}})(),re=(()=>{function a(e,t,a){var n=e.parentNode;n&&(a=o(e,n,a),(t=Y(e,"lazybeforesizes",{width:a,dataAttr:!!t})).defaultPrevented||(a=t.detail.width)&&a!==e._lazysizesWidth&&r(e,n,t,a))}var n,r=ae(function(e,t,a,n){var r,i,o;if(e._lazysizesWidth=n,e.setAttribute("sizes",n+="px"),G.test(t.nodeName||""))for(i=0,o=(r=t.getElementsByTagName("source")).length;i<o;i++)r[i].setAttribute("sizes",n);a.detail.dataAttr||Z(e,a.detail)}),e=ne(function(){var e,t=n.length;if(t)for(e=0;e<t;e++)a(n[e])});return{_:function(){n=P.getElementsByClassName(T.autosizesClass),H("resize",e)},checkElems:e,updateElem:a}})(),s=function(){s.i||(s.i=!0,re._(),t._())},l={lazyClass:"lazyload",loadedClass:"lazyloaded",loadingClass:"lazyloading",preloadClass:"lazypreload",errorClass:"lazyerror",autosizesClass:"lazyautosizes",srcAttr:"data-src",srcsetAttr:"data-srcset",sizesAttr:"data-sizes",minSize:40,customMedia:{},init:!0,expFactor:1.5,hFac:.8,loadMode:2};for(e in T=O.lazySizesConfig||O.lazysizesConfig||{},l)e in T||(T[e]=l[e]);return O.lazySizesConfig=T,J(function(){T.init&&s()}),{cfg:T,autoSizer:re,loader:t,init:s,uP:Z,aC:U,rC:V,hC:Q,fire:Y,gW:o,rAF:te}}})(e,e.document);e.lazySizes=t,"object"==typeof module&&module.exports&&(module.exports=t)})(window),(r=>{var i,o,s={};function l(e,t){var a,n;s[e]||(a=r.createElement(t?"link":"script"),n=r.getElementsByTagName("script")[0],t?(a.rel="stylesheet",a.href=e):a.src=e,s[e]=!0,s[a.src||a.href]=!0,n.parentNode.insertBefore(a,n))}r.addEventListener&&(o=/\(|\)|\s|'/,i=function(e,t){var a=r.createElement("img");a.onload=function(){a.onload=null,a.onerror=null,a=null,t()},a.onerror=a.onload,a.src=e,a&&a.complete&&a.onload&&a.onload()},addEventListener("lazybeforeunveil",function(e){var t,a,n;!e.defaultPrevented&&("none"==e.target.preload&&(e.target.preload="auto"),(t=e.target.getAttribute("data-link"))&&l(t,!0),(t=e.target.getAttribute("data-script"))&&l(t),(t=e.target.getAttribute("data-require"))&&(lazySizes.cfg.requireJs?lazySizes.cfg.requireJs([t]):l(t)),(a=e.target.getAttribute("data-bg"))&&(e.detail.firesLoad=!0,i(a,function(){e.target.style.backgroundImage="url("+(o.test(a)?JSON.stringify(a):a)+")",e.detail.firesLoad=!1,lazySizes.fire(e.target,"_lazyloaded",{},!0,!0)})),n=e.target.getAttribute("data-poster"))&&(e.detail.firesLoad=!0,i(n,function(){e.target.poster=n,e.detail.firesLoad=!1,lazySizes.fire(e.target,"_lazyloaded",{},!0,!0)}))},!1))})((window,document));
+/*! lazysizes - v2.0.2 */
+!function(a,b){var c=b(a,a.document);a.lazySizes=c,"object"==typeof module&&module.exports&&(module.exports=c)}(window,function(a,b){"use strict";if(b.getElementsByClassName){var c,d=b.documentElement,e=a.Date,f=a.HTMLPictureElement,g="addEventListener",h="getAttribute",i=a[g],j=a.setTimeout,k=a.requestAnimationFrame||j,l=a.requestIdleCallback,m=/^picture$/i,n=["load","error","lazyincluded","_lazyloaded"],o={},p=Array.prototype.forEach,q=function(a,b){return o[b]||(o[b]=new RegExp("(\\s|^)"+b+"(\\s|$)")),o[b].test(a[h]("class")||"")&&o[b]},r=function(a,b){q(a,b)||a.setAttribute("class",(a[h]("class")||"").trim()+" "+b)},s=function(a,b){var c;(c=q(a,b))&&a.setAttribute("class",(a[h]("class")||"").replace(c," "))},t=function(a,b,c){var d=c?g:"removeEventListener";c&&t(a,b),n.forEach(function(c){a[d](c,b)})},u=function(a,c,d,e,f){var g=b.createEvent("CustomEvent");return g.initCustomEvent(c,!e,!f,d||{}),a.dispatchEvent(g),g},v=function(b,d){var e;!f&&(e=a.picturefill||c.pf)?e({reevaluate:!0,elements:[b]}):d&&d.src&&(b.src=d.src)},w=function(a,b){return(getComputedStyle(a,null)||{})[b]},x=function(a,b,d){for(d=d||a.offsetWidth;d<c.minSize&&b&&!a._lazysizesWidth;)d=b.offsetWidth,b=b.parentNode;return d},y=function(){var a,c,d=[],e=function(){var b;for(a=!0,c=!1;d.length;)b=d.shift(),b[0].apply(b[1],b[2]);a=!1};return function(f){a?f.apply(this,arguments):(d.push([f,this,arguments]),c||(c=!0,(b.hidden?j:k)(e)))}}(),z=function(a,b){return b?function(){y(a)}:function(){var b=this,c=arguments;y(function(){a.apply(b,c)})}},A=function(a){var b,c=0,d=125,f=999,g=f,h=function(){b=!1,c=e.now(),a()},i=l?function(){l(h,{timeout:g}),g!==f&&(g=f)}:z(function(){j(h)},!0);return function(a){var f;(a=a===!0)&&(g=66),b||(b=!0,f=d-(e.now()-c),0>f&&(f=0),a||9>f&&l?i():j(i,f))}},B=function(a){var b,c,d=99,f=function(){b=null,a()},g=function(){var a=e.now()-c;d>a?j(g,d-a):(l||f)(f)};return function(){c=e.now(),b||(b=j(g,d))}},C=function(){var f,k,l,n,o,x,C,E,F,G,H,I,J,K,L,M=/^img$/i,N=/^iframe$/i,O="onscroll"in a&&!/glebot/.test(navigator.userAgent),P=0,Q=0,R=0,S=-1,T=function(a){R--,a&&a.target&&t(a.target,T),(!a||0>R||!a.target)&&(R=0)},U=function(a,c){var e,f=a,g="hidden"==w(b.body,"visibility")||"hidden"!=w(a,"visibility");for(F-=c,I+=c,G-=c,H+=c;g&&(f=f.offsetParent)&&f!=b.body&&f!=d;)g=(w(f,"opacity")||1)>0,g&&"visible"!=w(f,"overflow")&&(e=f.getBoundingClientRect(),g=H>e.left&&G<e.right&&I>e.top-1&&F<e.bottom+1);return g},V=function(){var a,e,g,i,j,m,n,p,q;if((o=c.loadMode)&&8>R&&(a=f.length)){e=0,S++,null==K&&("expand"in c||(c.expand=d.clientHeight>500?500:400),J=c.expand,K=J*c.expFactor),K>Q&&1>R&&S>2&&o>2&&!b.hidden?(Q=K,S=0):Q=o>1&&S>1&&6>R?J:P;for(;a>e;e++)if(f[e]&&!f[e]._lazyRace)if(O)if((p=f[e][h]("data-expand"))&&(m=1*p)||(m=Q),q!==m&&(C=innerWidth+m*L,E=innerHeight+m,n=-1*m,q=m),g=f[e].getBoundingClientRect(),(I=g.bottom)>=n&&(F=g.top)<=E&&(H=g.right)>=n*L&&(G=g.left)<=C&&(I||H||G||F)&&(l&&3>R&&!p&&(3>o||4>S)||U(f[e],m))){if(ba(f[e]),j=!0,R>9)break}else!j&&l&&!i&&4>R&&4>S&&o>2&&(k[0]||c.preloadAfterLoad)&&(k[0]||!p&&(I||H||G||F||"auto"!=f[e][h](c.sizesAttr)))&&(i=k[0]||f[e]);else ba(f[e]);i&&!j&&ba(i)}},W=A(V),X=function(a){r(a.target,c.loadedClass),s(a.target,c.loadingClass),t(a.target,Z)},Y=z(X),Z=function(a){Y({target:a.target})},$=function(a,b){try{a.contentWindow.location.replace(b)}catch(c){a.src=b}},_=function(a){var b,d,e=a[h](c.srcsetAttr);(b=c.customMedia[a[h]("data-media")||a[h]("media")])&&a.setAttribute("media",b),e&&a.setAttribute("srcset",e),b&&(d=a.parentNode,d.insertBefore(a.cloneNode(),a),d.removeChild(a))},aa=z(function(a,b,d,e,f){var g,i,k,l,o,q;(o=u(a,"lazybeforeunveil",b)).defaultPrevented||(e&&(d?r(a,c.autosizesClass):a.setAttribute("sizes",e)),i=a[h](c.srcsetAttr),g=a[h](c.srcAttr),f&&(k=a.parentNode,l=k&&m.test(k.nodeName||"")),q=b.firesLoad||"src"in a&&(i||g||l),o={target:a},q&&(t(a,T,!0),clearTimeout(n),n=j(T,2500),r(a,c.loadingClass),t(a,Z,!0)),l&&p.call(k.getElementsByTagName("source"),_),i?a.setAttribute("srcset",i):g&&!l&&(N.test(a.nodeName)?$(a,g):a.src=g),(i||l)&&v(a,{src:g})),y(function(){a._lazyRace&&delete a._lazyRace,s(a,c.lazyClass),(!q||a.complete)&&(q?T(o):R--,X(o))})}),ba=function(a){var b,d=M.test(a.nodeName),e=d&&(a[h](c.sizesAttr)||a[h]("sizes")),f="auto"==e;(!f&&l||!d||!a.src&&!a.srcset||a.complete||q(a,c.errorClass))&&(b=u(a,"lazyunveilread").detail,f&&D.updateElem(a,!0,a.offsetWidth),a._lazyRace=!0,R++,aa(a,b,f,e,d))},ca=function(){if(!l){if(e.now()-x<999)return void j(ca,999);var a=B(function(){c.loadMode=3,W()});l=!0,c.loadMode=3,W(),i("scroll",function(){3==c.loadMode&&(c.loadMode=2),a()},!0)}};return{_:function(){x=e.now(),f=b.getElementsByClassName(c.lazyClass),k=b.getElementsByClassName(c.lazyClass+" "+c.preloadClass),L=c.hFac,i("scroll",W,!0),i("resize",W,!0),a.MutationObserver?new MutationObserver(W).observe(d,{childList:!0,subtree:!0,attributes:!0}):(d[g]("DOMNodeInserted",W,!0),d[g]("DOMAttrModified",W,!0),setInterval(W,999)),i("hashchange",W,!0),["focus","mouseover","click","load","transitionend","animationend","webkitAnimationEnd"].forEach(function(a){b[g](a,W,!0)}),/d$|^c/.test(b.readyState)?ca():(i("load",ca),b[g]("DOMContentLoaded",W),j(ca,2e4)),W(f.length>0)},checkElems:W,unveil:ba}}(),D=function(){var a,d=z(function(a,b,c,d){var e,f,g;if(a._lazysizesWidth=d,d+="px",a.setAttribute("sizes",d),m.test(b.nodeName||""))for(e=b.getElementsByTagName("source"),f=0,g=e.length;g>f;f++)e[f].setAttribute("sizes",d);c.detail.dataAttr||v(a,c.detail)}),e=function(a,b,c){var e,f=a.parentNode;f&&(c=x(a,f,c),e=u(a,"lazybeforesizes",{width:c,dataAttr:!!b}),e.defaultPrevented||(c=e.detail.width,c&&c!==a._lazysizesWidth&&d(a,f,e,c)))},f=function(){var b,c=a.length;if(c)for(b=0;c>b;b++)e(a[b])},g=B(f);return{_:function(){a=b.getElementsByClassName(c.autosizesClass),i("resize",g)},checkElems:g,updateElem:e}}(),E=function(){E.i||(E.i=!0,D._(),C._())};return function(){var b,d={lazyClass:"lazyload",loadedClass:"lazyloaded",loadingClass:"lazyloading",preloadClass:"lazypreload",errorClass:"lazyerror",autosizesClass:"lazyautosizes",srcAttr:"data-src",srcsetAttr:"data-srcset",sizesAttr:"data-sizes",minSize:40,customMedia:{},init:!0,expFactor:1.5,hFac:.8,loadMode:2};c=a.lazySizesConfig||a.lazysizesConfig||{};for(b in d)b in c||(c[b]=d[b]);a.lazySizesConfig=c,j(function(){c.init&&E()})}(),{cfg:c,autoSizer:D,loader:C,init:E,uP:v,aC:r,rC:s,hC:q,fire:u,gW:x,rAF:y}}});;/*
+This plugin extends lazySizes to lazyLoad:
+background images, videos/posters and scripts
+
+Background-Image:
+For background images, use data-bg attribute:
+<div class="lazyload" data-bg="bg-img.jpg"></div>
+
+ Video:
+ For video/audio use data-poster and preload="none":
+ <video class="lazyload" data-poster="poster.jpg" preload="none">
+ <!-- sources -->
+ </video>
+
+ Scripts:
+ For scripts use data-script:
+ <div class="lazyload" data-script="module-name.js"></div>
+
+
+ Script modules using require:
+ For modules using require use data-require:
+ <div class="lazyload" data-require="module-name"></div>
+*/
+
+(function(window, document){
+	/*jshint eqnull:true */
+	'use strict';
+	var bgLoad, regBgUrlEscape;
+	var uniqueUrls = {};
+
+	if(document.addEventListener){
+		regBgUrlEscape = /\(|\)|\s|'/;
+
+		bgLoad = function (url, cb){
+			var img = document.createElement('img');
+			img.onload = function(){
+				img.onload = null;
+				img.onerror = null;
+				img = null;
+				cb();
+			};
+			img.onerror = img.onload;
+
+			img.src = url;
+
+			if(img && img.complete && img.onload){
+				img.onload();
+			}
+		};
+
+		addEventListener('lazybeforeunveil', function(e){
+			var tmp, load, bg, poster;
+			if(!e.defaultPrevented) {
+
+				if(e.target.preload == 'none'){
+					e.target.preload = 'auto';
+				}
+
+				tmp = e.target.getAttribute('data-link');
+				if(tmp){
+					addStyleScript(tmp, true);
+				}
+
+				// handle data-script
+				tmp = e.target.getAttribute('data-script');
+				if(tmp){
+					addStyleScript(tmp);
+				}
+
+				// handle data-require
+				tmp = e.target.getAttribute('data-require');
+				if(tmp){
+					if(lazySizes.cfg.requireJs){
+						lazySizes.cfg.requireJs([tmp]);
+					} else {
+						addStyleScript(tmp);
+					}
+				}
+
+				// handle data-bg
+				bg = e.target.getAttribute('data-bg');
+				if (bg) {
+					e.detail.firesLoad = true;
+					load = function(){
+						e.target.style.backgroundImage = 'url(' + (regBgUrlEscape.test(bg) ? JSON.stringify(bg) : bg ) + ')';
+						e.detail.firesLoad = false;
+						lazySizes.fire(e.target, '_lazyloaded', {}, true, true);
+					};
+
+					bgLoad(bg, load);
+				}
+
+				// handle data-poster
+				poster = e.target.getAttribute('data-poster');
+				if(poster){
+					e.detail.firesLoad = true;
+					load = function(){
+						e.target.poster = poster;
+						e.detail.firesLoad = false;
+						lazySizes.fire(e.target, '_lazyloaded', {}, true, true);
+					};
+
+					bgLoad(poster, load);
+
+				}
+			}
+		}, false);
+
+	}
+
+	function addStyleScript(src, style){
+		if(uniqueUrls[src]){
+			return;
+		}
+		var elem = document.createElement(style ? 'link' : 'script');
+		var insertElem = document.getElementsByTagName('script')[0];
+
+		if(style){
+			elem.rel = 'stylesheet';
+			elem.href = src;
+		} else {
+			elem.src = src;
+		}
+		uniqueUrls[src] = true;
+		uniqueUrls[elem.src || elem.href] = true;
+		insertElem.parentNode.insertBefore(elem, insertElem);
+	}
+})(window, document);

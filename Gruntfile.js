@@ -94,7 +94,7 @@ module.exports = function(grunt) {
 		},
 		clean: {
 			dev: {
-				src: ['.sass-cache/','**/*.map','img/**/*.{png,jpg,gif}','js/**/*','*.orig']
+				src: ['.sass-cache/','css/**/*.map','js/**/*.map','img/**/*.{png,jpg,gif}','js/**/*','*.orig']
 			}
 		},
 		concat: {

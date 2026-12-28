@@ -79,16 +79,69 @@
 	}
 }
 
+#wsvn {
+	background:#f7f7f7;
+	color:#CF2C3E;
+	color:#2B2C30;
+	@include device-web-custom( 376 );
+	.device-web {
+		background:#0A2A5F;
+	}
+	.device-web:before {
+		background: color.adjust(#0A2A5F, $lightness: -8%);
+		color: color.adjust(#0A2A5F, $lightness: -8%);
+	}
+}
+
+#phillymag {
+	background:#ddd;
+	color:#000;
+	@include device-web-custom( 410 );
+	.device-web {
+		background:#fff;
+	}
+	.device-web:before {
+		background: #ddd;
+		color: #ddd;
+	}
+}
+
+#bostonmagazine {
+	background:#ddd;
+	color:#000;
+	@include device-web-custom( 350 );
+	.device-web {
+		background:#fff;
+	}
+	.device-web:before {
+		background: #ddd;
+		color: #ddd;
+	}
+}
+
+#investorplace {
+	background:#0279D1;
+	color:#fff;
+	@include device-web-custom( 359 );
+	.device-web {
+		background:#fff;
+	}
+	.device-web:before {
+		background: #01a000;
+		color: #01a000;
+	}
+}
+
 #foodpanda {
 	background: #ea5b31;
 	color: #fff;
 }
 
 #livingstandards {
-	background: #b1324C;
+	background: #b1324c;
 	background-size: cover;
 	&.lazyloaded {
-		background: #b1324C url('../img/projects/bg-livingstandards.jpg') left top no-repeat;
+		background: #b1324c url('../img/projects/bg-livingstandards.jpg') left top no-repeat;
 		background-size: cover;
 	}
 	color: #000;

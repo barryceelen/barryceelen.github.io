@@ -15,5 +15,8 @@
     "grunt-contrib-uglify": "*",
     "grunt-contrib-watch": "*",
     "grunt-notify": "*"
+  },
+  "scripts": {
+    "build": "grunt build"
   }
 }

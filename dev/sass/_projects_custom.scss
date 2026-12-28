@@ -10,6 +10,75 @@
 	}
 }
 
+#harvard-gsd {
+	@include device-web-custom( 664 );
+	.device-web {
+		background:#dcdcc8;
+	}
+	.device-web:before {
+		background: #f1f1e9;
+		color: #f1f1e9;
+	}
+	.img-wrap:before {
+		color: #f1f1e9;
+	}
+}
+
+#psx {
+	background:#2C4F61;
+	color:#fff;
+	@include device-web-custom( 603 );
+	.device-web {
+		background:#1E4150;
+	}
+	.device-web:before {
+		background:#2A4F61;
+		color:#2A4F61;
+	}
+	.img-wrap:before {
+		color: #fff;
+	}
+}
+
+#nu-housing {
+	background:#EBEAE7;
+	color:#000;
+	@include device-web-custom( 558 );
+	.device-web {
+		background:#000;
+	}
+	.device-web:before {
+		background:#fff;
+		color:#fff;
+	}
+}
+
+#williams {
+	background:#0D273F;
+	color:#D5D7D8;
+	@include device-web-custom( 361 );
+	.device-web {
+		background:#061626;
+	}
+	.device-web:before {
+		background:#0E263E;
+		color:#0E263E;
+	}
+}
+
+#velcro {
+	background:#fff;
+	color:#2D2D2D;
+	@include device-web-custom( 406 );
+	.device-web {
+		background:#2D2D2D;
+	}
+	.device-web:before {
+		background:#888;
+		color:#888;
+	}
+}
+
 #foodpanda {
 	background: #ea5b31;
 	color: #fff;
